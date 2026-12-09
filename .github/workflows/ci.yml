@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npm pack --dry-run
+      - name: Verify published TypeScript declarations (NodeNext & Bundler)
+        run: |
+          TMP=$(mktemp -d)
+          TARBALL=$(npm pack --pack-destination "$TMP" | tail -n 1)
+          mkdir -p "$TMP/consumer"
+          cd "$TMP/consumer"
+          npm init -y > /dev/null
+          npm pkg set type=module
+          npm install --no-audit --no-fund "$TMP/$TARBALL"
+          printf 'import { PACKAGE_VERSION, calculateVacationEntitlement, evaluateCarryoverAndExpiry, calculateLeavePayout } from "burlg-de";\nconst r = calculateVacationEntitlement({ year: 2026 });\nconst c = evaluateCarryoverAndExpiry({ leaveYear: 2026, remainingDays: 5, asOfDate: "2027-01-01", employerFulfilledNoticeDuty: false });\nconst p = calculateLeavePayout({ remainingDays: 5, workdaysPerWeek: 5, monthlyGrossSalaryEur: 4000 });\nconsole.log(PACKAGE_VERSION, r.entitlement.totalDays, c.status, p.grossPayoutExactEur);\n' > index.ts
+          "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --strict --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext index.ts
+          "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --strict --noEmit --target ES2022 --module ESNext --moduleResolution Bundler index.ts
+          node -e 'import("burlg-de").then(m => { if (m.calculateVacationEntitlement({ year: 2026 }).entitlement.totalDays !== 20) process.exit(1); })'
