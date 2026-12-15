@@ -1,0 +1,86 @@
+{
+  "package": "burlg-de",
+  "baselineCapturedAt": "2026-12-15",
+  "legalSources": [
+    {
+      "id": "burlg-3",
+      "norm": "§ 3 BUrlG",
+      "url": "https://www.gesetze-im-internet.de/burlg/__3.html",
+      "sha256": "0ac9cc8990f89c4fe3a2ebd0ffae2e70a1a49980f63ded74960468d9e1acea20"
+    },
+    {
+      "id": "burlg-4",
+      "norm": "§ 4 BUrlG",
+      "url": "https://www.gesetze-im-internet.de/burlg/__4.html",
+      "sha256": "fd825ca9176d263a73ff572847f17897b04026084e4db0c00aee0cfd6221f4b4"
+    },
+    {
+      "id": "burlg-5",
+      "norm": "§ 5 BUrlG",
+      "url": "https://www.gesetze-im-internet.de/burlg/__5.html",
+      "sha256": "d840a4f92b417203ae8958f3bb033cda0a4c97547c84ba062b79d0aca4e5fc3c"
+    },
+    {
+      "id": "burlg-6",
+      "norm": "§ 6 BUrlG",
+      "url": "https://www.gesetze-im-internet.de/burlg/__6.html",
+      "sha256": "d559f0ac886fa627be17713fc596a93eaed675226d1131b976197d1af43e7209"
+    },
+    {
+      "id": "burlg-7",
+      "norm": "§ 7 BUrlG",
+      "url": "https://www.gesetze-im-internet.de/burlg/__7.html",
+      "sha256": "53dd74c19444ba12329a3ec4ecfbcff1c6de778635aaa725c7624ecc709a6cc6"
+    },
+    {
+      "id": "burlg-11",
+      "norm": "§ 11 BUrlG",
+      "url": "https://www.gesetze-im-internet.de/burlg/__11.html",
+      "sha256": "287d7165b918f7f5da6f7ee3282c20a7b67a41391e8a5d3b3b8d704ceae0f37e"
+    },
+    {
+      "id": "burlg-13",
+      "norm": "§ 13 BUrlG",
+      "url": "https://www.gesetze-im-internet.de/burlg/__13.html",
+      "sha256": "3d620823232db9b1748e65b55ee7adf75b3a839051a9019c943dc841bd3fb18f"
+    },
+    {
+      "id": "jarbschg-19",
+      "norm": "§ 19 JArbSchG",
+      "url": "https://www.gesetze-im-internet.de/jarbschg/__19.html",
+      "sha256": "a329bb72870934e737b5e14db8996aa3cb5ce2814dd44d690c435af192bf1401"
+    },
+    {
+      "id": "sgb9-208",
+      "norm": "§ 208 SGB IX",
+      "url": "https://www.gesetze-im-internet.de/sgb_9_2018/__208.html",
+      "sha256": "b6c6c178b70fe74d2fc82a98425acea7f33aa36c91cefba079680316e852df45"
+    },
+    {
+      "id": "beeg-17",
+      "norm": "§ 17 BEEG",
+      "url": "https://www.gesetze-im-internet.de/beeg/__17.html",
+      "sha256": "47b8a93773621f7d5a014bd277388fce7b9daa47d9cbde0140d4df46a4da46eb"
+    },
+    {
+      "id": "muschg-24",
+      "norm": "§ 24 MuSchG",
+      "url": "https://www.gesetze-im-internet.de/muschg_2018/__24.html",
+      "sha256": "a8f71a85a5f46b9085d40a0a02983bd0e00472c02ab3e1ff8c9ab7eb294280bc"
+    }
+  ],
+  "siteLinks": [
+    {
+      "label": "zeitstrom Open-Source-Hub",
+      "url": "https://www.zeitstrom.com/open-source/"
+    },
+    {
+      "label": "zeitstrom Urlaubsrechner",
+      "url": "https://www.zeitstrom.com/rechner/urlaubsrechner/"
+    },
+    {
+      "label": "zeitstrom MCP-Übersicht",
+      "url": "https://www.zeitstrom.com/mcp/"
+    }
+  ]
+}

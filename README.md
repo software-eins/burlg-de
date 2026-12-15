@@ -4,6 +4,11 @@
 
 Herausgegeben von **[zeitstrom](https://www.zeitstrom.com) (Software 1 GmbH)** als offene technische Referenz für deutsches Urlaubsrecht (`DE`, Rechtsstand: `2026-12-09`) — ergänzend zu [`software-eins/arbzg-de`](https://github.com/software-eins/arbzg-de).
 
+> [!TIP]
+> **Live im Browser testen (100 % client-side im Browser, ohne Daten-Upload):**
+> - **Urlaubs- & Urlaubsanspruch-Rechner (`BUrlG`, Teilzeit-Wechsel, Verfall & Abgeltung):** [www.zeitstrom.com/rechner/urlaubsrechner/](https://www.zeitstrom.com/rechner/urlaubsrechner/)
+> - **Open-Source-Übersicht von zeitstrom:** [www.zeitstrom.com/open-source/](https://www.zeitstrom.com/open-source/)
+
 > [!IMPORTANT]
 > **Hinweis zur Berechnung:**  
 > *Technische Berechnung nach den gesetzlichen Grundregeln des Urlaubsrechts (BUrlG, JArbSchG, SGB IX, BEEG, MuSchG) auf Basis der übergebenen Daten. Keine Rechtsberatung und keine Prüfung des Einzelfalls. Tarifverträge, Betriebsvereinbarungen, Vertragsklauseln und nicht übergebene Umstände sind nicht berücksichtigt (siehe `notChecked`). Herausgeber: Software 1 GmbH (zeitstrom).*  
@@ -135,14 +140,22 @@ npx -y burlg-de@0.1.0 mcp
 - **Eingabegenauigkeit:** `workdaysPerWeek` (`0,01..7`, max. 6 Nachkommastellen), Urlaubstage (`0..366`, max. 6 Nachkommastellen – einheitlich auch in `calculateAnnualHolidayEntitlement`), Geldbeträge (`0..100.000.000 €`, max. 4 Nachkommastellen – centgenaue Übereinstimmung im sicheren IEEE-754-Bereich, durch Tests abgesichert). `calculateAnnualHolidayEntitlement` unterstützt optional `countFrom` (Rollout-Stichtag) und rechnet intern exakt rational (`BigInt`) ohne 5-Dezimal-Zwischenrundung.
 - **Entwicklung / `npm test`:** Node.js `>= 22.18` (native TypeScript-Ausführung ohne zusätzliche Test-Dependencies).
 
-## Von der Berechnung zur produktiven Urlaubs- & Zeiterfassung (zeitstrom)
+## zeitstrom MCP-Ökosystem & produktive Urlaubs- und Zeiterfassung
 
-`burlg-de` rechnet lokal, deterministisch und ohne Cloud-Abhängigkeit. Für laufende Mitarbeiter-Zeiterfassung, automatisierte Urlaubs- & Abwesenheitskonten, NFC-Terminals, Monatsberichte und Lohnexporte bietet **[zeitstrom](https://www.zeitstrom.com)** (Software 1 GmbH) u. a. den derzeit kostenlosen Basic-Tarif (bis 5 aktive Mitarbeiter) sowie die offiziellen MCP-Server unter [`www.zeitstrom.com/mcp/`](https://www.zeitstrom.com/mcp/) (`com.zeitstrom/mcp`, `com.zeitstrom/mcp-public`, `com.zeitstrom/advisor`).
+`burlg-de` rechnet lokal, deterministisch und ohne Cloud-Abhängigkeit. Für produktive Mitarbeiter-Zeiterfassung, automatisierte Urlaubs- & Abwesenheitskonten, NFC-/Wallet-Terminals, Monatsberichte und Lohnexporte betreibt **[zeitstrom](https://www.zeitstrom.com)** (Software 1 GmbH, Hosting der Cloud-Plattform in der EU bei einem nach ISO/IEC 27001 zertifizierten Anbieter) außerdem den derzeit kostenlosen Basic-Tarif (bis 5 aktive Mitarbeiter), die [Open-Source-Übersicht & Browser-Rechner](https://www.zeitstrom.com/open-source/) sowie die offiziell in der [MCP Registry](https://www.zeitstrom.com/mcp/) gelisteten Endpunkte:
 
-Siehe auch unser offenes Arbeitszeit- & Lohnimport-Paket: [`software-eins/arbzg-de`](https://github.com/software-eins/arbzg-de).
+| MCP-Server (Official MCP Registry) | Transport / Endpunkt | Zweck |
+|---|---|---|
+| **`com.zeitstrom/burlg-de`** | `stdio` (`npx -y burlg-de@0.1.0 mcp`) | Lokale BUrlG-/JArbSchG-/SGB-IX-/BEEG-/MuSchG-Urlaubs-, Verfalls- & Abgeltungs-Tools (4 Tools) |
+| **`com.zeitstrom/arbzg-de`** | `stdio` (`npx -y arbzg-de@0.1.1 mcp`) | Lokale ArbZG-/JArbSchG-/MuSchG-, Feiertags- & Lohnimport-Tools (4 Tools) |
+| **`com.zeitstrom/mcp`** | `https://mcp.zeitstrom.com/mcp` (OAuth 2.1) | Produktive zeitstrom-Zeiterfassung (21 Live-Tools für alle Tarife inkl. Basic) |
+| **`com.zeitstrom/mcp-public`** | `https://mcp.zeitstrom.com/public` (Zero-Auth) | Kostenloses zeitstrom-Basic-Konto direkt anlegen (bis 5 aktive Mitarbeiter) |
+| **`com.zeitstrom/advisor`** | `https://www.zeitstrom.com/api/mcp` (Zero-Auth) | Read-Only TCO-, Terminal-, ROI- & Angebots-Tools |
+
+Siehe auch: [zeitstrom Urlaubsrechner im Browser](https://www.zeitstrom.com/rechner/urlaubsrechner/), [zeitstrom Open Source](https://www.zeitstrom.com/open-source/) und [`software-eins/arbzg-de`](https://github.com/software-eins/arbzg-de).
 
 ## Lizenz
 
 [MIT](./LICENSE) — Software 1 GmbH (zeitstrom).
 
-**Haftungshinweis für Deutschland:** Maßgeblich ist die MIT-Lizenz. Soweit deutsches Recht zwingend gilt, haftet die Software 1 GmbH für Vorsatz und grobe Fahrlässigkeit, für Schäden aus der Verletzung von Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz. Die Ergebnisse sind technische Berechnungen auf Basis der übergebenen Daten; sie ersetzen keine Rechts- oder Steuerberatung.
+**Haftungshinweis für Deutschland:** Maßgeblich ist die MIT-Lizenz. Soweit deutsches Recht zwingend gilt, haftet die Software 1 GmbH für Vorsatz und grobe Fahrlässigkeit, bei arglistigem Verschweigen eines Mangels, für Schäden aus der Verletzung von Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz. Die Ergebnisse sind technische Berechnungen auf Basis der übergebenen Daten; sie ersetzen keine Rechts- oder Steuerberatung.

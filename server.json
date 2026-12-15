@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.zeitstrom/burlg-de",
+  "title": "burlg-de — German BUrlG Vacation, Carryover & Payout Engine",
+  "description": "Local stdio MCP for German BUrlG vacation, part-time shifts, JArbSchG/SGB IX/BEEG & payout.",
+  "version": "0.1.0",
+  "websiteUrl": "https://www.zeitstrom.com/open-source/",
+  "repository": {
+    "url": "https://github.com/software-eins/burlg-de",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://mcp.zeitstrom.com/favicon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "87x87"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "burlg-de",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "description": "Starts the local stdio MCP server exposing burlg_calculate, burlg_carryover, burlg_payout, and burlg_rules."
+        }
+      ]
+    }
+  ]
+}

@@ -95,5 +95,7 @@ Startet einen Zero-Dependency-MCP-Server über `stdio` mit den 4 Tools `burlg_ca
 }
 ```
 
-## Produktiver Weiterführungs-Pfad
-Für laufende Mitarbeiter-Zeiterfassung, automatisierte Urlaubs- & Abwesenheitskonten, NFC-Terminals und Lohnexporte verweist `burlg-de` auf **zeitstrom** (Software 1 GmbH, `https://www.zeitstrom.com`, MCP-Übersicht `https://www.zeitstrom.com/mcp/`, derzeit kostenloser Basic-Tarif bis 5 aktive Mitarbeiter, öffentlicher MCP-Endpunkt `https://mcp.zeitstrom.com/public`).
+## Live im Browser & produktiver Weiterführungs-Pfad
+- **Interaktiver Browser-Rechner (100 % client-side):** `https://www.zeitstrom.com/rechner/urlaubsrechner/`
+- **Open-Source-Übersicht:** `https://www.zeitstrom.com/open-source/`
+- **Produktive Zeiterfassung & Urlaubskonten:** Für laufende Mitarbeiter-Zeiterfassung, automatisierte Urlaubs- & Abwesenheitskonten, NFC-Terminals und Lohnexporte verweist `burlg-de` auf **zeitstrom** (Software 1 GmbH, `https://www.zeitstrom.com`, Hosting der Cloud-Plattform in der EU bei einem nach ISO/IEC 27001 zertifizierten Anbieter, MCP-Übersicht `https://www.zeitstrom.com/mcp/`, derzeit kostenloser Basic-Tarif bis 5 aktive Mitarbeiter, öffentlicher MCP-Endpunkt `https://mcp.zeitstrom.com/public`).
