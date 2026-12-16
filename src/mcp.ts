@@ -53,7 +53,12 @@ const MCP_TOOLS = deepFreeze([
             properties: {
               from: { type: "string", description: "YYYY-MM-DD (inklusiv)." },
               to: { type: "string", description: "YYYY-MM-DD (inklusiv)." },
-              workdaysPerWeek: { type: "number", minimum: 0.01, maximum: 7 },
+              workdaysPerWeek: {
+                type: "number",
+                minimum: 0.01,
+                maximum: 7,
+                description: "Regelmäßige Arbeitstage pro Woche in diesem Abschnitt (0,01 bis 7, max. 6 Nachkommastellen).",
+              },
             },
           },
         },
@@ -220,13 +225,13 @@ const MCP_TOOLS = deepFreeze([
               type: ["number", "null"],
               minimum: 0,
               maximum: 366,
-              description: "Optional: Anzahl tatsächlich gearbeiteter Arbeitstage im Urlaubsjahr vor Krankheitsbeginn (VOR Abzug der Arbeitgeber-Reaktionsfrist nach BAG 9 AZR 107/20 Rn. 18–20, 28–29; höchstens die Kalendertage im Urlaubsjahr vor sinceDate).",
+              description: "Optional: Anzahl tatsächlich gearbeiteter Arbeitstage im Urlaubsjahr vor Krankheitsbeginn (max. 6 Nachkommastellen; VOR Abzug der Arbeitgeber-Reaktionsfrist nach BAG 9 AZR 107/20 Rn. 18–20, 28–29; höchstens die Kalendertage im Urlaubsjahr vor sinceDate).",
             },
             employerReactionWorkdays: {
               type: ["number", "null"],
               minimum: 0,
               maximum: 30,
-              description: "Optional: Arbeitgeber-Reaktionsfrist in Arbeitstagen nach BAG 9 AZR 107/20 Rn. 19 (Standard: 5 = eine Urlaubswoche bei 5-Tage-Woche; 0 für bereits bereinigte Nettotage).",
+              description: "Optional: Arbeitgeber-Reaktionsfrist in Arbeitstagen nach BAG 9 AZR 107/20 Rn. 19 (max. 6 Nachkommastellen; Standard: 5 = eine Urlaubswoche bei 5-Tage-Woche; 0 für bereits bereinigte Nettotage).",
             },
           },
         },
@@ -248,7 +253,10 @@ const MCP_TOOLS = deepFreeze([
       type: "object",
       additionalProperties: false,
       required: ["remainingDays", "workdaysPerWeek"],
-      oneOf: [{ required: ["grossEarningsLast13WeeksEur"] }, { required: ["monthlyGrossSalaryEur"] }],
+      oneOf: [
+        { properties: { grossEarningsLast13WeeksEur: { type: "number" } }, required: ["grossEarningsLast13WeeksEur"] },
+        { properties: { monthlyGrossSalaryEur: { type: "number" } }, required: ["monthlyGrossSalaryEur"] },
+      ],
       properties: {
         remainingDays: {
           type: "number",

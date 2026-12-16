@@ -564,7 +564,16 @@ export const summary = [PACKAGE_VERSION, LEGAL_BASIS_AS_OF, r.noStatutoryLimitHi
       assert.ok(!/compliantTechnicalPrecheck/.test(doc), "Stale field name compliantTechnicalPrecheck found");
     }
     assert.ok(readme.includes("Haftungshinweis für Deutschland"));
-    assert.equal(PACKAGE_VERSION, "0.1.0");
+    assert.equal(PACKAGE_VERSION, "0.1.1");
+
+    // Verify all decimal fields document their 6-decimal limit in MCP tool schemas
+    const listResp = handleMcpMessage({ jsonrpc: "2.0", id: "schema-doc-check", method: "tools/list" });
+    const tools = (listResp?.["result"] as { tools: Array<{ name: string; inputSchema: Record<string, any> }> }).tools;
+    const calcSchema = tools.find((t) => t.name === "burlg_calculate")!.inputSchema;
+    const carrySchema = tools.find((t) => t.name === "burlg_carryover")!.inputSchema;
+    assert.match(calcSchema.properties.scheduleSegments.items.properties.workdaysPerWeek.description, /max\. 6 Nachkommastellen/);
+    assert.match(carrySchema.properties.longTermIllness.properties.workdaysWorkedBeforeIllness.description, /max\. 6 Nachkommastellen/);
+    assert.match(carrySchema.properties.longTermIllness.properties.employerReactionWorkdays.description, /max\. 6 Nachkommastellen/);
   });
 
   it("Round-2 Astra (#1–#10) & Opus (R2-B1, R2-M1–R2-M3, R2-K1–R2-K2) regressions", () => {

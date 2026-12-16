@@ -113,7 +113,7 @@ npx burlg-de payout --remaining-days 10 --workdays 5 --monthly-gross 4000 --pret
 npx burlg-de rules --pretty
 
 # Lokalen Zero-Dependency MCP-Server über stdio starten (Claude, Cursor, Antigravity, n8n)
-npx -y burlg-de@0.1.0 mcp
+npx -y burlg-de@0.1.1 mcp
 ```
 
 ---
@@ -146,7 +146,7 @@ npx -y burlg-de@0.1.0 mcp
 
 | MCP-Server (Official MCP Registry) | Transport / Endpunkt | Zweck |
 |---|---|---|
-| **`com.zeitstrom/burlg-de`** | `stdio` (`npx -y burlg-de@0.1.0 mcp`) | Lokale BUrlG-/JArbSchG-/SGB-IX-/BEEG-/MuSchG-Urlaubs-, Verfalls- & Abgeltungs-Tools (4 Tools) |
+| **`com.zeitstrom/burlg-de`** | `stdio` (`npx -y burlg-de@0.1.1 mcp`) | Lokale BUrlG-/JArbSchG-/SGB-IX-/BEEG-/MuSchG-Urlaubs-, Verfalls- & Abgeltungs-Tools (4 Tools) |
 | **`com.zeitstrom/arbzg-de`** | `stdio` (`npx -y arbzg-de@0.1.1 mcp`) | Lokale ArbZG-/JArbSchG-/MuSchG-, Feiertags- & Lohnimport-Tools (4 Tools) |
 | **`com.zeitstrom/mcp`** | `https://mcp.zeitstrom.com/mcp` (OAuth 2.1) | Produktive zeitstrom-Zeiterfassung (21 Live-Tools für alle Tarife inkl. Basic) |
 | **`com.zeitstrom/mcp-public`** | `https://mcp.zeitstrom.com/public` (Zero-Auth) | Kostenloses zeitstrom-Basic-Konto direkt anlegen (bis 5 aktive Mitarbeiter) |

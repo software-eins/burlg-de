@@ -3,7 +3,7 @@
   "name": "com.zeitstrom/burlg-de",
   "title": "burlg-de — German BUrlG Vacation, Carryover & Payout Engine",
   "description": "Local stdio MCP for German BUrlG vacation, part-time shifts, JArbSchG/SGB IX/BEEG & payout.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://www.zeitstrom.com/open-source/",
   "repository": {
     "url": "https://github.com/software-eins/burlg-de",
@@ -23,7 +23,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "burlg-de",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

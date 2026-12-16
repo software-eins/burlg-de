@@ -1,6 +1,6 @@
 {
   "name": "burlg-de",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Deterministische Berechnung und technische Vorprüfung für deutsches Urlaubsrecht (BUrlG, JArbSchG § 19, SGB IX § 208, BEEG § 17, Teilzeit-Wechsel, Verfall & Abgeltung) – Library, CLI & Local MCP von zeitstrom (Software 1 GmbH).",
   "license": "MIT",
   "author": "Software 1 GmbH (zeitstrom)",

@@ -89,7 +89,7 @@ Startet einen Zero-Dependency-MCP-Server über `stdio` mit den 4 Tools `burlg_ca
   "mcpServers": {
     "burlg-de": {
       "command": "npx",
-      "args": ["-y", "burlg-de@0.1.0", "mcp"]
+      "args": ["-y", "burlg-de@0.1.1", "mcp"]
     }
   }
 }
